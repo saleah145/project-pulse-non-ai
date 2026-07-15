@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Pulse (Non-Agentic) — Wireframe</title>
+<style>
+  :root{
+    --orange:#F96302;
+    --orange-dark:#D95500;
+    --charcoal:#1F1F1F;
+    --white:#FFFFFF;
+    --bg:#F5F5F5;
+    --border:#D9D9D9;
+    --success:#2E7D32;
+    --success-bg:#EAF4EA;
+    --warning:#C77800;
+    --warning-bg:#FBF1E2;
+    --error:#C62828;
+    --error-bg:#FBEAEA;
+    --text-soft:#5B5B5B;
+    --text-faint:#8A8A8A;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--charcoal);}
+
+  /* ===== Screen picker (wireframe nav) ===== */
+  .picker-bar{
+    position:sticky;top:0;z-index:30;background:var(--charcoal);border-bottom:3px solid var(--orange);
+    padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  }
+  .picker-bar .label{color:#B9B9B9;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-right:6px;}
+  .picker-btn{
+    background:#2b2b2b;border:1px solid #444;color:#ddd;font-size:12px;font-weight:700;padding:8px 12px;
+    border-radius:20px;cursor:pointer;white-space:nowrap;
+  }
+  .picker-btn:hover{border-color:var(--orange);}
+  .picker-btn.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+
+  .stage{padding:36px 20px 80px;}
+  .screen{display:none;max-width:1000px;margin:0 auto;}
+  .screen.active{display:block;animation:fadein .15s ease;}
+  @keyframes fadein{from{opacity:0;}to{opacity:1;}}
+  .screen-tag{
+    font-family:monospace;font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;
+  }
+  .screen-title{font-size:20px;font-weight:800;margin:0 0 20px;}
+
+  .card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+  .card + .card{margin-top:14px;}
+  .btn{
+    border:1px solid var(--border);background:#fff;color:var(--charcoal);font-weight:700;font-size:13.5px;
+    padding:11px 18px;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn-primary{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .btn-primary:hover{background:var(--orange-dark);}
+  .btn-outline{background:#fff;}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;}
+  .badge-success{background:var(--success-bg);color:var(--success);}
+  .badge-warning{background:var(--warning-bg);color:var(--warning);}
+  .badge-error{background:var(--error-bg);color:var(--error);}
+  .badge-neutral{background:#EFEFEF;color:var(--text-soft);}
+
+  /* ===== Workspace screen ===== */
+  .proj-banner{
+    background:var(--charcoal);color:#fff;border-radius:8px;padding:20px 22px;margin-bottom:16px;
+  }
+  .proj-banner h1{font-size:19px;margin:0 0 3px;font-weight:800;}
+  .proj-banner .addr{color:#C9C9C9;font-size:13px;}
+  .review-banner{
+    background:var(--warning-bg);border:1px solid #F0D6A6;color:#7A5100;border-radius:6px;
+    padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-size:13px;font-weight:600;flex-wrap:wrap;
+  }
+  .grid-2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start;}
+  @media (max-width:760px){.grid-2{grid-template-columns:1fr;}}
+  .section-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-faint);margin:18px 0 8px;}
+  .section-label:first-child{margin-top:0;}
+
+  .cal-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EFEFEF;align-items:center;}
+  .cal-row:last-child{border-bottom:none;}
+  .cal-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--border);}
+  .cal-dot.done{background:var(--success);}
+  .cal-dot.today{background:var(--orange);}
+  .cal-row .cr-title{font-weight:700;font-size:13px;}
+  .cal-row .cr-date{font-size:11px;color:var(--text-faint);margin-left:auto;font-weight:700;}
+
+  .order-card-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .order-card-row .oc-title{font-weight:800;font-size:13.5px;}
+  .order-card-row .oc-sub{font-size:12px;color:var(--text-soft);margin-top:3px;}
+  .order-card-row .oc-num{font-size:11px;color:var(--text-faint);margin-top:5px;font-family:monospace;}
+
+  .comm-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #EFEFEF;font-size:12.5px;}
+  .comm-item:last-child{border-bottom:none;}
+  .comm-item .ci-ic{width:26px;height:26px;border-radius:50%;background:#EFEFEF;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;}
+  .comm-item .ci-meta{font-size:10.5px;color:var(--text-faint);margin-top:2px;font-weight:700;text-transform:uppercase;}
+
+  /* ===== Compose screen ===== */
+  .compose-recipient{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--text-soft);margin-bottom:14px;}
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #EFEFEF;}
+  .toggle-row:last-child{border-bottom:none;}
+  .toggle-row .tr-label{font-size:13px;font-weight:600;}
+  .toggle-row .tr-sub{font-size:11.5px;color:var(--text-faint);margin-top:2px;}
+  .switch{width:38px;height:20px;border-radius:12px;background:var(--border);position:relative;flex-shrink:0;cursor:pointer;}
+  .switch.on{background:var(--orange);}
+  .switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;}
+  .switch.on::after{left:20px;}
+  textarea.compose-box{width:100%;min-height:120px;border:1px solid var(--border);border-radius:6px;padding:12px;font-size:13px;font-family:inherit;line-height:1.55;resize:vertical;}
+  .compose-actions{display:flex;gap:10px;margin-top:14px;}
+
+  /* ===== Phone mockup (customer side) ===== */
+  .phone-wrap{display:flex;justify-content:center;}
+  .phone{width:320px;background:#111;border-radius:34px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);}
+  .phone-screen{background:#fff;border-radius:22px;overflow:hidden;min-height:520px;display:flex;flex-direction:column;}
+  .phone-status{background:#fff;padding:10px 16px 4px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;color:#333;}
+  .sms-thread{padding:14px;flex:1;background:#F0F0F0;}
+  .sms-bubble{background:#fff;border-radius:14px;border-bottom-left-radius:4px;padding:12px 14px;font-size:12.5px;line-height:1.55;box-shadow:0 1px 2px rgba(0,0,0,.06);max-width:90%;}
+  .sms-bubble .sms-title{font-weight:800;margin-bottom:4px;}
+  .sms-bubble a{color:var(--orange-dark);font-weight:700;text-decoration:none;}
+  .sms-sender{font-size:10.5px;color:var(--text-faint);text-align:center;margin-bottom:10px;font-weight:700;text-transform:uppercase;}
+
+  .page-header{background:var(--charcoal);color:#fff;padding:16px;}
+  .page-header .ph-name{font-weight:800;font-size:14px;}
+  .page-header .ph-addr{font-size:11px;color:#C9C9C9;margin-top:2px;}
+  .page-body{padding:14px;font-size:12.5px;}
+  .stage-pill{display:inline-block;background:var(--warning-bg);color:var(--warning);font-weight:800;font-size:11px;padding:4px 10px;border-radius:20px;margin-bottom:12px;}
+  .page-body .pb-row{padding:9px 0;border-bottom:1px solid #EEE;}
+  .page-body .pb-row:last-child{border-bottom:none;}
+  .page-body .pb-label{font-size:10px;color:var(--text-faint);text-transform:uppercase;font-weight:800;}
+  .page-body .pb-val{font-size:12.5px;font-weight:600;margin-top:2px;}
+
+  /* ===== Empty / error states ===== */
+  .empty-state{text-align:center;padding:60px 24px;}
+  .empty-state .es-ic{font-size:38px;margin-bottom:14px;}
+  .empty-state .es-title{font-weight:800;font-size:17px;}
+  .empty-state .es-sub{font-size:13.5px;color:var(--text-soft);max-width:380px;margin:8px auto 20px;line-height:1.55;}
+
+  .error-banner{
+    background:var(--error-bg);border:1.5px solid #EFAFAF;color:#7A2020;border-radius:8px;
+    padding:16px 18px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .error-banner .eb-ic{font-size:20px;}
+  .error-banner .eb-title{font-weight:800;font-size:14px;}
+  .error-banner .eb-sub{font-size:12.5px;margin-top:4px;line-height:1.5;}
+
+  .conflict-banner{
+    background:var(--warning-bg);border:1.5px solid #F0D6A6;color:#7A5100;border-radius:8px;
+    padding:16px 18px;
+  }
+  .conflict-banner .cb-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;}
+  .conflict-banner .cb-sub{font-size:12.5px;margin-top:6px;line-height:1.5;}
+
+  .field-row{margin-bottom:14px;}
+  .field-row label{display:block;font-size:12px;font-weight:800;margin-bottom:6px;}
+  .field-row input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:5px;font-size:13px;}
+  .field-row input.invalid{border-color:var(--error);background:var(--error-bg);}
+</style>
+</head>
+<body>
+
+<div class="picker-bar">
+  <span class="label">Screens</span>
+  <button class="picker-btn active" data-screen="workspace" onclick="showScreen('workspace')">1 · Project Workspace</button>
+  <button class="picker-btn" data-screen="compose" onclick="showScreen('compose')">2 · Review &amp; Send Update</button>
+  <button class="picker-btn" data-screen="customer-sms" onclick="showScreen('customer-sms')">3 · Customer SMS</button>
+  <button class="picker-btn" data-screen="customer-page" onclick="showScreen('customer-page')">4 · Customer Read-Only Page</button>
+  <button class="picker-btn" data-screen="empty-first" onclick="showScreen('empty-first')">5 · Empty: First Project</button>
+  <button class="picker-btn" data-screen="empty-orders" onclick="showScreen('empty-orders')">6 · Empty: No Linked Orders</button>
+  <button class="picker-btn" data-screen="error-sms" onclick="showScreen('error-sms')">7 · Error: SMS Failed</button>
+  <button class="picker-btn" data-screen="error-conflict" onclick="showScreen('error-conflict')">8 · Error: Order Conflict</button>
+</div>
+
+<div class="stage">
+
+  <!-- 1. PROJECT WORKSPACE -->
+  <div class="screen active" id="screen-workspace">
+    <div class="screen-tag">Screen 1 — Pro-side entry / first touch</div>
+    <div class="proj-banner">
+      <h1>Whitfield Residence — HVAC Installation</h1>
+      <div class="addr">482 Live Oak Trail, Pooler, GA 31322</div>
+    </div>
+    <div class="review-banner">
+      ⚠️ A linked order status changed. Review before your client is notified.
+      <button class="btn btn-primary" onclick="showScreen('compose')">Review &amp; Send Update →</button>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="section-label">Project Calendar</div>
+        <div class="card">
+          <div class="cal-row"><span class="cal-dot done"></span><span class="cr-title">Permit Approved &amp; Load Calc Complete</span><span class="cr-date">Jul 8</span></div>
+          <div class="cal-row"><span class="cal-dot today"></span><span class="cr-title">Equipment &amp; Materials Delivery</span><span class="cr-date">Today · Jul 15</span></div>
+          <div class="cal-row"><span class="cal-dot"></span><span class="cr-title">Old System Removal &amp; Disposal</span><span class="cr-date">Jul 16</span></div>
+          <div class="cal-row"><span class="cal-dot"></span><span class="cr-title">New Unit Install &amp; Line Set Run</span><span class="cr-date">Jul 16–17</span></div>
+          <div class="cal-row"><span class="cal-dot"></span><span class="cr-title">Startup, Charge &amp; Test</span><span class="cr-date">Jul 17</span></div>
+          <div class="cal-row"><span class="cal-dot"></span><span class="cr-title">Customer Walkthrough</span><span class="cr-date">Jul 18</span></div>
+        </div>
+
+        <div class="section-label">Client Conversation History</div>
+        <div class="card">
+          <div class="comm-item">
+            <div class="ci-ic">📞</div>
+            <div><div>Called Dana to confirm side-yard access for the condenser.</div><div class="ci-meta">Jul 10 · Marcus Reyes</div></div>
+          </div>
+          <div class="comm-item">
+            <div class="ci-ic">📧</div>
+            <div><div>Sent permit approval confirmation and updated timeline.</div><div class="ci-meta">Jul 8 · Marcus Reyes</div></div>
+          </div>
+          <div class="comm-item">
+            <div class="ci-ic">✍️</div>
+            <div><div>Contract signed — HVAC replacement, $8,940.</div><div class="ci-meta">Jul 2 · Dana Whitfield</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Linked Home Depot Order</div>
+        <div class="card">
+          <div class="order-card-row">
+            <div>
+              <div class="oc-title">Carrier 25HCE436A003</div>
+              <div class="oc-sub">3-Ton 16 SEER2 Heat Pump Condenser</div>
+              <div class="oc-num">#HD-47291</div>
+            </div>
+            <span class="badge badge-warning">Delayed</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-faint);margin-top:10px;padding-top:10px;border-top:1px solid #EFEFEF;">
+            This is material delivery status, not your confirmed install date. Your contractor will confirm any schedule impact.
+          </div>
+        </div>
+        <div class="section-label">Pending Approvals</div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;">1 update waiting on you</div>
+          <div style="font-size:12px;color:var(--text-soft);margin-top:4px;">A pre-filled client message is ready for your review.</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="showScreen('compose')">Review &amp; Send Update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. COMPOSE / REVIEW & SEND -->
+  <div class="screen" id="screen-compose">
+    <div class="screen-tag">Screen 2 — Primary Pro-side action from Screen 1</div>
+    <div class="screen-title">Review &amp; Send Update</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="compose-recipient">
+          Project: <b>Whitfield Residence — HVAC Installation</b> · 482 Live Oak Trail, Pooler, GA<br>
+          To: <b>Dana Whitfield</b> · (912) 555-0148
+        </div>
+        <div class="section-label" style="margin-top:0;">Message</div>
+        <textarea class="compose-box">Project Update
+Your HVAC installation materials are delayed. Your contractor is reviewing the schedule and will confirm whether your installation date will change.
+View project updates →</textarea>
+        <div class="compose-actions">
+          <button class="btn btn-primary">Approve &amp; Send</button>
+          <button class="btn btn-outline">Save as Draft</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label" style="margin-top:0;">Delivery Method</div>
+        <div class="toggle-row">
+          <div><div class="tr-label">SMS</div><div class="tr-sub">Fastest, no app needed</div></div>
+          <div class="switch on"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="tr-label">Email</div><div class="tr-sub">Optional secondary channel</div></div>
+          <div class="switch"></div>
+        </div>
+        <div class="section-label">Read-Only Project Page</div>
+        <div class="toggle-row">
+          <div><div class="tr-label">Include link</div><div class="tr-sub">Client can view timeline anytime, no login</div></div>
+          <div class="switch on"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CUSTOMER SMS -->
+  <div class="screen" id="screen-customer-sms">
+    <div class="screen-tag">Screen 3 — Customer-side first touch</div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:41</span><span>●●●●</span></div>
+          <div class="sms-thread">
+            <div class="sms-sender">Coastal Comfort HVAC</div>
+            <div class="sms-bubble">
+              <div class="sms-title">Project Update</div>
+              Your HVAC installation materials are delayed. Your contractor is reviewing the schedule and will confirm whether your installation date will change.<br><br>
+              <a href="#" onclick="showScreen('customer-page');return false;">View project updates →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CUSTOMER READ-ONLY PAGE -->
+  <div class="screen" id="screen-customer-page">
+    <div class="screen-tag">Screen 4 — Optional link from Screen 3</div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="page-header">
+            <div class="ph-name">Whitfield Residence — HVAC Installation</div>
+            <div class="ph-addr">482 Live Oak Trail, Pooler, GA</div>
+          </div>
+          <div class="page-body">
+            <span class="stage-pill">Materials Delivery — Delayed</span>
+            <div class="pb-row"><div class="pb-label">Contractor-Confirmed Install Date</div><div class="pb-val">Jul 16–17 · Finish: Jul 18 · Unchanged</div></div>
+            <div class="pb-row"><div class="pb-label">Recent Update</div><div class="pb-val">Material delivery delayed — this does not change your install date unless your contractor confirms otherwise.</div></div>
+            <div class="pb-row"><div class="pb-label">Last Updated</div><div class="pb-val">Today, 9:41 AM</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. EMPTY: FIRST PROJECT -->
+  <div class="screen" id="screen-empty-first">
+    <div class="screen-tag">Screen 5 — Empty state #1 (spec Section 4)</div>
+    <div class="card">
+      <div class="empty-state">
+        <div class="es-ic">📋</div>
+        <div class="es-title">No active projects yet</div>
+        <div class="es-sub">Project Pulse helps you keep milestones, order updates, and client messages in one place. Create your first project to get started.</div>
+        <button class="btn btn-primary">Create Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. EMPTY: NO LINKED ORDERS -->
+  <div class="screen" id="screen-empty-orders">
+    <div class="screen-tag">Screen 6 — Empty state #2 (spec Section 4)</div>
+    <div class="card">
+      <div class="empty-state">
+        <div class="es-ic">📦</div>
+        <div class="es-title">No Home Depot orders linked</div>
+        <div class="es-sub">Automatic order notifications aren't available until you link an eligible order. You can still write and send manual updates in the meantime.</div>
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <button class="btn btn-primary">Link Orders</button>
+          <button class="btn btn-outline" onclick="showScreen('compose')">Continue Without Orders</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ERROR: SMS FAILED -->
+  <div class="screen" id="screen-error-sms">
+    <div class="screen-tag">Screen 7 — Error state #1 (spec Section 4)</div>
+    <div class="card">
+      <div class="error-banner">
+        <div class="eb-ic">⚠️</div>
+        <div>
+          <div class="eb-title">Message not delivered</div>
+          <div class="eb-sub">Verify the client's phone number or try again. This update is saved as a draft.</div>
+        </div>
+      </div>
+      <div class="section-label">Client Contact</div>
+      <div class="field-row">
+        <label>Phone Number</label>
+        <input type="text" class="invalid" value="(912) 555-01__">
+      </div>
+      <div class="compose-actions">
+        <button class="btn btn-primary">Update &amp; Resend</button>
+        <button class="btn btn-outline">Keep as Draft</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. ERROR: ORDER STATUS CONFLICT -->
+  <div class="screen" id="screen-error-conflict">
+    <div class="screen-tag">Screen 8 — Error state #2 (spec Section 4)</div>
+    <div class="card">
+      <div class="conflict-banner">
+        <div class="cb-title">⏸ Automatic notification paused</div>
+        <div class="cb-sub">Order #HD-47291 changed status after you last adjusted the schedule. Review before your client is notified.</div>
+      </div>
+      <div class="section-label">What Changed</div>
+      <div class="order-card-row" style="margin-bottom:14px;">
+        <div>
+          <div class="oc-title">Carrier 25HCE436A003</div>
+          <div class="oc-sub">Status changed: On Track → Delayed</div>
+        </div>
+        <span class="badge badge-warning">Needs Review</span>
+      </div>
+      <div class="compose-actions">
+        <button class="btn btn-primary" onclick="showScreen('compose')">Send Updated Message</button>
+        <button class="btn btn-outline">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.querySelectorAll('.picker-btn').forEach(b=>b.classList.toggle('active', b.dataset.screen===name));
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
